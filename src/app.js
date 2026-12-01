@@ -26,12 +26,7 @@ const origenesPermitidos = [
 ];
 
 app.use(cors({
-    origin: (origin, callback) => {
-        if (!origin || origenesPermitidos.includes(origin)) {
-            return callback(null, true);
-        }
-        return callback(new Error('Origen no permitido por CORS'), false);
-    },
+    origin: true,
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'],
     allowedHeaders: ['Content-Type', 'Authorization'],
     maxAge: 86400
