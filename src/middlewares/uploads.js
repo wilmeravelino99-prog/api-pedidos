@@ -1,14 +1,22 @@
 import multer from 'multer';
 import path from 'path';
+import fs from 'fs';
 import { fileURLToPath } from 'url';
 
 // Para obtener el directorio actual en ES Modules
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
+// En Railway usa el Volume (UPLOADS_DIR=/data/uploads); en local, src/uploads
+export const carpetaUploads =
+  process.env.UPLOADS_DIR || path.join(__dirname, '../uploads');
+
+// Crea la carpeta si no existe (el Volume empieza vacío)
+fs.mkdirSync(carpetaUploads, { recursive: true });
+
 // Configurar destino y nombre del archivo
 const storage = multer.diskStorage({
-  destination: path.join(__dirname, '../uploads'), // Carpeta destino
+  destination: carpetaUploads,
   filename: (req, file, cb) => {
     const uniqueName = Date.now() + '-' + file.originalname;
     cb(null, uniqueName);
